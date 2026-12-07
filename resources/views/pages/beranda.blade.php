@@ -656,6 +656,65 @@
     .hm-stat__line { margin: .6rem 0 .5rem; }
     .hm-stat__desc { font-size: .74rem; line-height: 1.5; }
 
+    /* Anti-getar: overflow tidak dipotong agar area hover tambahan di bawah kartu (layout app) tetap berfungsi;
+       kilau emas dibuat di dalam kartu sehingga tidak perlu overflow:hidden */
+    .hm-stat { overflow: visible; }
+    .hm-stat::after { inset: 0; right: 0; top: 0; width: auto; height: auto; border-radius: inherit; background: radial-gradient(circle at 100% 0, rgba(232,191,74,.3), transparent 55%); transform: none !important; opacity: .55; transition: opacity .45s cubic-bezier(.25,1,.5,1); }
+    .hm-stat:hover::after { opacity: 1; }
+
+    /* Hover halus: blur kaca (backdrop-filter) dihapus karena berat dihitung ulang saat kartu bergerak
+       di atas motif yang berputar; latar kartu dibuat sedikit lebih pekat sebagai gantinya */
+    .hm-stat { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.05)); transform: translateZ(0); backface-visibility: hidden; }
+    .hm-stat:hover { transform: translate3d(0, -6px, 0); }
+    .hm-stat__icon, .hm-stat__line span { will-change: transform; }
+
+    /* ================= HOVER HALUS UNTUK SEMUA KARTU =================
+       - gerak memakai translate3d (GPU), durasi & easing seragam
+       - bayangan hover dibuat di lapisan ::after dan hanya opacity-nya yang dianimasikan
+         (animasi box-shadow langsung berat sehingga terasa patah-patah) */
+    :root { --hm-ease: cubic-bezier(.22, 1, .36, 1); }
+
+    /* Daftar transisi kartu yang juga punya animasi muncul (.hm-reveal) */
+    .hm-anim .hm-reveal.hm-card,
+    .hm-anim .hm-reveal.hm-stat {
+        transition-property: opacity, translate, transform, border-color;
+        transition-duration: .8s, .8s, .6s, .4s;
+        transition-timing-function: cubic-bezier(.25,1,.5,1), cubic-bezier(.25,1,.5,1), var(--hm-ease), ease;
+        transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s;
+    }
+
+    /* Kartu bisnis & berita */
+    .hm-card { isolation: isolate; transform: translate3d(0, 0, 0); backface-visibility: hidden; transition: transform .6s var(--hm-ease), border-color .4s ease; }
+    .hm-card::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 34px 60px -30px color-mix(in srgb, var(--c) 55%, transparent); opacity: 0; transition: opacity .6s var(--hm-ease); pointer-events: none; }
+    .hm-card:hover { transform: translate3d(0, -8px, 0); box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+    .hm-card:hover::after { opacity: 1; }
+    .hm-card__img { transition: transform .9s var(--hm-ease); will-change: transform; }
+    .hm-card__body::before { transition: width .6s var(--hm-ease); }
+    .hm-card__title, .hm-card__read { transition: color .4s ease; }
+    .hm-card__arrow { transition: background-color .4s ease, color .4s ease, transform .6s var(--hm-ease); }
+
+    /* Kartu statistik: bayangan tetap, hanya gerak + border yang beranimasi */
+    .hm-stat { transition: transform .6s var(--hm-ease), border-color .4s ease; }
+    .hm-stat:hover { box-shadow: 0 30px 60px -36px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1); }
+    .hm-stat__icon { transition: background-color .4s ease, color .4s ease, transform .6s var(--hm-ease); }
+    .hm-stat__line span { transition: width 1.2s var(--hm-ease) .3s; }
+    .hm-stat:hover .hm-stat__line span { transition: width .8s var(--hm-ease) 0s; }
+
+    /* Kartu profil & poster */
+    .hm-about__bg { transition: transform 1.4s var(--hm-ease); will-change: transform; }
+    .hm-poster__frame { transition: transform .6s var(--hm-ease); }
+
+    /* Logo mitra */
+    #partner-splide .splide__slide .pt-logo { transform: translate3d(0, 0, 0); transition: transform .6s var(--hm-ease), box-shadow .6s var(--hm-ease), border-color .4s ease; }
+    #partner-splide .splide__slide .pt-logo:hover { transform: translate3d(0, -6px, 0); }
+    #partner-splide .splide__slide .pt-logo img { transition: transform .8s var(--hm-ease); }
+
+    /* Perangkat sentuh: tanpa efek angkat agar tidak "nyangkut" setelah disentuh */
+    @media (hover: none) {
+        .hm-card:hover, .hm-stat:hover, #partner-splide .splide__slide .pt-logo:hover { transform: none; }
+        .hm-card:hover .hm-card__img, .hm-about__card:hover .hm-about__bg { transform: none; }
+    }
+
     /* ---------- Slider mitra (tetap seperti sebelumnya) ---------- */
     #partner-splide .splide__track { padding: 14px 0 18px; }
     #partner-splide .pt-logo {
