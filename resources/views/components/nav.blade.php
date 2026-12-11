@@ -140,6 +140,8 @@
     /* ---------- Navbar ---------- */
     .nv { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid rgba(226,232,240,.7); transition: background-color .3s, box-shadow .3s, border-color .3s; }
     .nv.is-scrolled { background: rgba(255,255,255,.98); border-color: transparent; box-shadow: 0 10px 30px -18px rgba(4,44,87,.35); }
+    /* Garis emas di bawah navbar (senada dengan garis atas footer) */
+    .nv::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; background: linear-gradient(90deg, transparent, #d4a73a 30%, #e8bf4a 50%, #d4a73a 70%, transparent); opacity: .85; }
 
     /* Kelompok menu dalam satu "pil" */
     .nv-bar { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px; background: #f4f7fb; border: 1px solid #e8eef6; }

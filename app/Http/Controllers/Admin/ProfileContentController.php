@@ -21,6 +21,10 @@ class ProfileContentController extends Controller
     {
         $profile = ProfileContent::firstOrNew(['type' => $type]);
 
+        if (in_array($type, ['sambutan', 'sejarah', 'stakeholder'], true)) {
+            return view('admin.profil.edit-' . $type, compact('profile', 'type'));
+        }
+
         return view('admin.profil.edit', compact('profile', 'type'));
     }
 
@@ -32,15 +36,22 @@ class ProfileContentController extends Controller
             'title'           => 'nullable|string|max:255',
             'content'         => 'nullable|string',
             'additional_info' => 'nullable|string',
-            'image'           => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            // Foto Direktur (Sambutan) boleh sampai 5MB, konten lain tetap 2MB
+            'image'           => 'nullable|image|mimes:jpg,jpeg,png,webp|max:' . ($type === 'sambutan' ? 5120 : 2048),
             'image_left'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'image_right'     => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'person_name'     => 'nullable|string|max:255',
             'person_position' => 'nullable|string|max:255',
+            'home_quote'      => 'nullable|string|max:600',
         ]);
 
-        // Nama & jabatan di bawah foto: abaikan bila kolomnya belum dibuat di database
-        foreach (['person_name', 'person_position'] as $kolom) {
+        // Kutipan beranda hanya dipakai oleh Sambutan
+        if ($type !== 'sambutan') {
+            unset($validated['home_quote']);
+        }
+
+        // Kolom tambahan: abaikan bila kolomnya belum dibuat di database
+        foreach (['person_name', 'person_position', 'home_quote'] as $kolom) {
             if (array_key_exists($kolom, $validated) && ! Schema::hasColumn($profile->getTable(), $kolom)) {
                 unset($validated[$kolom]);
             }

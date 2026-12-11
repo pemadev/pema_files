@@ -264,7 +264,18 @@ class WebController extends Controller
             ->paginate(9)
             ->appends(request()->query());
 
-        return view('pages.agenda', compact('agendaList'));
+        // Jumlah per tab & agenda terdekat yang akan datang (untuk sorotan)
+        $jumlah = [
+            ''         => Agenda::where('is_published', true)->count(),
+            'upcoming' => Agenda::where('is_published', true)->whereDate('date', '>=', today())->count(),
+            'past'     => Agenda::where('is_published', true)->whereDate('date', '<', today())->count(),
+        ];
+        $terdekat = Agenda::where('is_published', true)
+            ->whereDate('date', '>=', today())
+            ->orderBy('date')
+            ->first();
+
+        return view('pages.agenda', compact('agendaList', 'jumlah', 'terdekat'));
     }
 
     public function karir()

@@ -96,7 +96,10 @@
         <div class="hm-about">
             {{-- Kiri: profil singkat --}}
             <div class="hm-about__card hm-reveal">
-                <img src="{{ asset('img/hero/slide-3-jasa.jpg') }}" alt="Pemandangan kota dan pelabuhan" class="hm-about__bg" loading="lazy">
+                <div class="hm-about__bg hm-about__bg--pema" aria-hidden="true">
+                    <span class="hm-about__motif"></span>
+                    <span class="hm-about__motif hm-about__motif--sm"></span>
+                </div>
                 <div class="hm-about__shade"></div>
                 <div class="hm-about__body">
                     <span class="hm-eyebrow hm-eyebrow--light"><i class="fi fi-rs-building"></i> Profil PT PEMA</span>
@@ -108,11 +111,6 @@
                     <p class="hm-about__text">
                         Website ini merupakan sarana media pelayanan data dan informasi untuk menjembatani keinginan PT PEMA agar lebih dikenal oleh masyarakat melalui media elektronik.
                     </p>
-                    <div class="hm-pillars">
-                        @foreach($categoryConfig as $cfg)
-                            <span class="hm-pillar"><i class="fi {{ $cfg['icon'] }}"></i> {{ $cfg['label'] }}</span>
-                        @endforeach
-                    </div>
                     <div class="hm-about__btns">
                         <a href="{{ route('profil') }}#visi-misi" class="hm-btn hm-btn--gold">Visi dan Misi <i class="fi fi-rs-arrow-right"></i></a>
                         <a href="{{ route('profil') }}" class="hm-btn hm-btn--glass">Profil Lengkap</a>
@@ -220,6 +218,20 @@
 </section>
 
 <!-- ================= KUTIPAN DIREKTUR UTAMA ================= -->
+@php
+    // Diisi dari Admin > Profil > Sambutan (bagian "Tampilan di Beranda"); kosong = pakai teks/foto bawaan
+    $dirutNama    = ($sambutan->title ?? null) ?: 'Faisal Ilyas, S.E, M.M';
+    $dirutJabatan = trim(html_entity_decode(strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', (string) ($sambutan->content ?? ''))))) ?: 'Direktur Utama';
+    if (! \Illuminate\Support\Str::contains(strtolower($dirutJabatan), ['pema', 'pembangunan aceh'])) {
+        $dirutJabatan .= ' · PT Pembangunan Aceh (Perseroda)';
+    }
+    $dirutKutipan = ($sambutan->home_quote ?? null) ?: 'PT PEMA hadir sebagai Badan Usaha Milik Aceh (BUMA) dengan kepemilikan saham penuh oleh Pemerintah Aceh. Sejak resmi berdiri pada 05 April 2019, PT PEMA mengemban mandat strategis untuk mengoptimalkan potensi dan sumber daya daerah.';
+    // Satu foto Direktur dipakai bersama dengan halaman Profil
+    $dirutFotoPath = ($sambutan->image ?? null) ?: ($sambutan->image_left ?? null);
+    $dirutFoto    = $dirutFotoPath
+        ? asset('storage/' . $dirutFotoPath)
+        : asset('storage/team/ChatGPT Image Jul 21, 2026, 02_45_01 PM.png');
+@endphp
 <section class="hm-quote" id="kutipan-direktur">
     <div class="hm-quote__glow hm-quote__glow--a"></div>
     <div class="hm-quote__glow hm-quote__glow--b"></div>
@@ -229,19 +241,17 @@
         <div class="hm-quote__grid hm-reveal">
             <div class="hm-quote__photo">
                 <div class="hm-quote__ring">
-                    <img src="{{ asset('storage/team/ChatGPT Image Jul 21, 2026, 02_45_01 PM.png') }}" alt="Faisal Ilyas S.E, M.M" loading="lazy">
+                    <img src="{{ $dirutFoto }}" alt="{{ $dirutNama }}" loading="lazy">
                 </div>
             </div>
             <div class="hm-quote__body">
                 <span class="hm-quote__mark"><i class="fi fi-rs-quote-right"></i></span>
-                <blockquote class="font-heading hm-quote__text">
-                    PT PEMA hadir sebagai Badan Usaha Milik Aceh (BUMA) dengan kepemilikan saham penuh oleh Pemerintah Aceh. Sejak resmi berdiri pada 05 April 2019, PT PEMA mengemban mandat strategis untuk mengoptimalkan potensi dan sumber daya daerah.
-                </blockquote>
+                <blockquote class="font-heading hm-quote__text">{{ $dirutKutipan }}</blockquote>
                 <div class="hm-quote__who">
                     <span class="hm-quote__bar"></span>
                     <div>
-                        <p class="hm-quote__name">Faisal Ilyas, S.E, M.M</p>
-                        <p class="hm-quote__pos">Direktur Utama · PT Pembangunan Aceh (Perseroda)</p>
+                        <p class="hm-quote__name">{{ $dirutNama }}</p>
+                        <p class="hm-quote__pos">{{ $dirutJabatan }}</p>
                     </div>
                 </div>
                 {{-- Tombol di baris sendiri, tepat di bawah nama Direktur Utama --}}
@@ -508,13 +518,26 @@
     .hm-about__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.25,1,.5,1); }
     .hm-about__card:hover .hm-about__bg { transform: scale(1.05); }
     .hm-about__shade { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(4,44,87,.95) 0%, rgba(4,44,87,.82) 55%, rgba(10,106,201,.55) 100%); }
+    /* Latar khas PEMA: gradasi navy + motif PEMA + cahaya biru & emas */
+    /* Gradasi navy yang mengalir pelan */
+    .hm-about__bg--pema { overflow: hidden; background: linear-gradient(120deg, #031f40 0%, #053468 25%, #0a4f94 45%, #042c57 65%, #031f40 85%, #053468 100%); background-size: 300% 300%; animation: hmAboutFlow 16s ease-in-out infinite alternate; }
+    @keyframes hmAboutFlow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+    /* Cahaya biru & emas yang melayang */
+    .hm-about__bg--pema::before, .hm-about__bg--pema::after { content: ''; position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+    .hm-about__bg--pema::before { width: 380px; height: 380px; left: -120px; bottom: -160px; background: rgba(10,106,201,.6); animation: hmAboutGlowA 14s ease-in-out infinite alternate; }
+    .hm-about__bg--pema::after { width: 300px; height: 300px; right: -80px; top: -120px; background: rgba(232,191,74,.28); animation: hmAboutGlowB 18s ease-in-out infinite alternate; }
+    @keyframes hmAboutGlowA { to { transform: translate3d(220px, -120px, 0) scale(1.15); } }
+    @keyframes hmAboutGlowB { to { transform: translate3d(-200px, 140px, 0) scale(1.1); } }
+    /* Motif PEMA berputar */
+    .hm-about__motif { position: absolute; z-index: 1; right: -120px; top: 50%; width: 520px; aspect-ratio: 1; margin-top: -260px; background: url('{{ asset('img/pattern/motif-pema.png') }}') center / contain no-repeat; opacity: .14; animation: hmAboutSpin 45s linear infinite; }
+    .hm-about__motif--sm { right: auto; left: -70px; top: auto; bottom: -90px; width: 220px; margin-top: 0; opacity: .08; animation-duration: 35s; animation-direction: reverse; }
+    @keyframes hmAboutSpin { to { transform: rotate(360deg); } }
+    .hm-about__bg--pema + .hm-about__shade { background: linear-gradient(100deg, rgba(3,31,64,.5) 0%, rgba(3,31,64,.12) 60%, transparent 100%); }
     .hm-about__body { position: relative; z-index: 1; padding: 2rem 1.75rem; display: flex; flex-direction: column; justify-content: center; }
     @media (min-width: 1024px) { .hm-about__body { padding: 2.75rem 3rem; } }
+    .hm-about__body > .hm-eyebrow { align-self: flex-start; background: rgba(3,31,64,.75); border-color: rgba(212,167,58,.35); }
     .hm-about__title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: #fff; margin-top: .9rem; line-height: 1.2; }
     .hm-about__text { color: rgba(255,255,255,.82); font-size: .93rem; line-height: 1.8; margin-top: 1rem; max-width: 40rem; }
-    .hm-pillars { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-    .hm-pillar { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 10px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff; font-size: .78rem; font-weight: 600; }
-    .hm-pillar i { display: flex; color: #e8bf4a; font-size: 12px; }
     .hm-about__btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
     .hm-poster { display: flex; }

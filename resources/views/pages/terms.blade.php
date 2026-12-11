@@ -23,65 +23,99 @@
     </div>
 </section>
 
-<section class="py-20 lg:py-28 bg-white">
+<section class="pv-wrap">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="prose prose-gray max-w-none">
-            <p class="text-gray-600 leading-relaxed">Terakhir diperbarui: 2026</p>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">1. Penerimaan Syarat</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                Dengan mengakses dan menggunakan website PT Pembangunan Aceh (PEMA), Anda menyatakan telah membaca, memahami, dan menyetujui untuk terikat oleh Syarat dan Ketentuan ini. Jika Anda tidak setuju dengan sebagian atau seluruh syarat, mohon untuk tidak menggunakan website ini.
-            </p>
+        <div class="pv-meta">
+            <span class="pv-updated"><i class="fi fi-rs-calendar"></i> Terakhir diperbarui: 2026</span>
+        </div>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">2. Penggunaan Website</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">Anda setuju untuk menggunakan website ini hanya untuk tujuan yang sah dan tidak melanggar hak pihak ketiga. Dilarang:</p>
-            <ul class="list-disc pl-6 text-gray-600 space-y-2 mb-4">
+        <article class="pv-sec">
+            <h2><span>1</span> Penerimaan Syarat</h2>
+            <p>Dengan mengakses dan menggunakan website PT Pembangunan Aceh (PEMA), Anda menyatakan telah membaca, memahami, dan menyetujui untuk terikat oleh Syarat dan Ketentuan ini. Jika Anda tidak setuju dengan sebagian atau seluruh syarat, mohon untuk tidak menggunakan website ini.</p>
+        </article>
+
+        <article class="pv-sec">
+            <h2><span>2</span> Penggunaan Website</h2>
+            <p>Anda setuju untuk menggunakan website ini hanya untuk tujuan yang sah dan tidak melanggar hak pihak ketiga. Dilarang:</p>
+            <ul class="pv-list">
                 <li>Menggunakan website untuk kegiatan ilegal atau terlarang</li>
                 <li>Mendistribusikan virus atau kode berbahaya lainnya</li>
                 <li>Mengganggu atau membebani infrastruktur website secara berlebihan</li>
                 <li>Mengakses area terbatas tanpa otorisasi</li>
             </ul>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">3. Kekayaan Intelektual</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                Seluruh konten website ini, termasuk namun tidak terbatas pada teks, gambar, logo, grafik, audio, video, dan perangkat lunak, adalah milik PT PEMA atau pemberi lisensinya dan dilindungi oleh undang-undang hak cipta dan kekayaan intelektual yang berlaku. Dilarang mereproduksi, mendistribusikan, memodifikasi, atau menampilkan konten tanpa izin tertulis dari PT PEMA.
-            </p>
+        <article class="pv-sec">
+            <h2><span>3</span> Kekayaan Intelektual</h2>
+            <p>Seluruh konten website ini, termasuk namun tidak terbatas pada teks, gambar, logo, grafik, audio, video, dan perangkat lunak, adalah milik PT PEMA atau pemberi lisensinya dan dilindungi oleh undang-undang hak cipta dan kekayaan intelektual yang berlaku. Dilarang mereproduksi, mendistribusikan, memodifikasi, atau menampilkan konten tanpa izin tertulis dari PT PEMA.</p>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">4. Informasi dan Akurasi</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                Kami berusaha menyajikan informasi yang akurat dan terkini di website ini. Namun, kami tidak memberikan jaminan mengenai keakuratan, kelengkapan, atau keandalan informasi. Penggunaan informasi dari website ini sepenuhnya merupakan risiko Anda sendiri.
-            </p>
+        <article class="pv-sec">
+            <h2><span>4</span> Informasi dan Akurasi</h2>
+            <p>Kami berusaha menyajikan informasi yang akurat dan terkini di website ini. Namun, kami tidak memberikan jaminan mengenai keakuratan, kelengkapan, atau keandalan informasi. Penggunaan informasi dari website ini sepenuhnya merupakan risiko Anda sendiri.</p>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">5. Tautan ke Pihak Ketiga</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                Website ini mungkin berisi tautan ke website pihak ketiga yang tidak dikelola oleh PT PEMA. Kami tidak bertanggung jawab atas konten, kebijakan privasi, atau praktik website pihak ketiga.
-            </p>
+        <article class="pv-sec">
+            <h2><span>5</span> Tautan ke Pihak Ketiga</h2>
+            <p>Website ini mungkin berisi tautan ke website pihak ketiga yang tidak dikelola oleh PT PEMA. Kami tidak bertanggung jawab atas konten, kebijakan privasi, atau praktik website pihak ketiga.</p>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">6. Pembatasan Tanggung Jawab</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                PT PEMA tidak bertanggung jawab atas kerugian langsung, tidak langsung, insidental, atau konsekuensial yang timbul dari penggunaan atau ketidakmampuan menggunakan website ini.
-            </p>
+        <article class="pv-sec">
+            <h2><span>6</span> Pembatasan Tanggung Jawab</h2>
+            <p>PT PEMA tidak bertanggung jawab atas kerugian langsung, tidak langsung, insidental, atau konsekuensial yang timbul dari penggunaan atau ketidakmampuan menggunakan website ini.</p>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">7. Perubahan Syarat</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                PT PEMA berhak mengubah Syarat dan Ketentuan ini sewaktu-waktu. Perubahan akan diumumkan melalui halaman ini. Penggunaan website setelah perubahan dianggap sebagai penerimaan terhadap syarat yang baru.
-            </p>
+        <article class="pv-sec">
+            <h2><span>7</span> Perubahan Syarat</h2>
+            <p>PT PEMA berhak mengubah Syarat dan Ketentuan ini sewaktu-waktu. Perubahan akan diumumkan melalui halaman ini. Penggunaan website setelah perubahan dianggap sebagai penerimaan terhadap syarat yang baru.</p>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">8. Hukum yang Berlaku</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                Syarat dan Ketentuan ini diatur oleh dan ditafsirkan sesuai dengan hukum Negara Kesatuan Republik Indonesia.
-            </p>
+        <article class="pv-sec">
+            <h2><span>8</span> Hukum yang Berlaku</h2>
+            <p>Syarat dan Ketentuan ini diatur oleh dan ditafsirkan sesuai dengan hukum Negara Kesatuan Republik Indonesia.</p>
+        </article>
 
-            <h2 class="font-heading font-bold text-2xl text-gray-900 mt-10 mb-4">9. Kontak</h2>
-            <p class="text-gray-600 leading-relaxed mb-4">
-                Untuk pertanyaan mengenai Syarat dan Ketentuan ini, silakan hubungi:
-            </p>
-            <ul class="list-disc pl-6 text-gray-600 space-y-2 mb-4">
-                <li>Email: contact@pema.co.id</li>
-                <li>Telepon: 0651-47414</li>
-                <li>Alamat: Rumah Budaya, Jl. Tgk Moh. Daud Beureueh, Kec. Kuta Alam, Kota Banda Aceh 23121</li>
-            </ul>
-        </div>
+        <article class="pv-sec">
+            <h2><span>9</span> Kontak</h2>
+            <p>Untuk pertanyaan mengenai Syarat dan Ketentuan ini, silakan hubungi:</p>
+            <div class="pv-contact">
+                <a href="mailto:contact@pema.co.id"><i class="fi fi-rs-envelope"></i><div><small>Email</small>contact@pema.co.id</div></a>
+                <a href="tel:065147414"><i class="fi fi-rs-phone-call"></i><div><small>Telepon</small>0651-47414</div></a>
+                <div class="pv-contact__wide"><i class="fi fi-rs-marker"></i><div><small>Alamat</small>Rumah Budaya, Jl. Tgk Moh. Daud Beureueh, Kec. Kuta Alam, Kota Banda Aceh 23121</div></div>
+            </div>
+        </article>
     </div>
 </section>
+
+@push('styles')
+<style>
+    .pv-wrap { background: #f6f8fb; padding: 3rem 0 5rem; }
+    @media (min-width: 1024px) { .pv-wrap { padding: 3.5rem 0 6rem; } }
+    .pv-wrap i.fi { display: inline-flex; line-height: 1; }
+
+    .pv-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    .pv-updated { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .85rem; border-radius: 999px; background: #fff; border: 1px solid #e8edf3; font-size: .8rem; color: #64748b; }
+    .pv-updated i { color: #c99a3e; font-size: 12px; }
+
+    .pv-sec { padding: 1.5rem 1.6rem; margin-bottom: 1rem; border-radius: 1.1rem; background: #fff; border: 1px solid #eef0f3; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
+    @media (min-width: 640px) { .pv-sec { padding: 1.7rem 2rem; } }
+    .pv-sec h2 { display: flex; align-items: center; gap: .75rem; margin-bottom: .8rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+    .pv-sec h2 span { width: 32px; height: 32px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; background: #eef4fc; color: #0A6AC9; font-size: .88rem; font-weight: 800; }
+    .pv-sec p { font-size: .93rem; line-height: 1.8; color: #475569; }
+    .pv-sec p + p { margin-top: .5rem; }
+
+    .pv-list { display: flex; flex-direction: column; gap: .45rem; margin: .6rem 0 .4rem; }
+    .pv-list li { position: relative; padding-left: 1.6rem; font-size: .92rem; line-height: 1.7; color: #475569; }
+    .pv-list li::before { content: ''; position: absolute; left: .2rem; top: .62rem; width: 7px; height: 7px; border-radius: 50%; background: #d4a73a; box-shadow: 0 0 0 3px rgba(212,167,58,.18); }
+
+    .pv-contact { display: grid; gap: .7rem; margin-top: 1rem; }
+    @media (min-width: 640px) { .pv-contact { grid-template-columns: 1fr 1fr; } .pv-contact__wide { grid-column: 1 / -1; } }
+    .pv-contact > * { display: flex; align-items: flex-start; gap: .75rem; padding: .9rem 1rem; border-radius: .9rem; background: #f8fafc; border: 1px solid #eef0f3; font-size: .9rem; line-height: 1.55; color: #0f172a; }
+    .pv-contact a { transition: border-color .25s, background-color .25s; }
+    .pv-contact a:hover { border-color: #bcd4ef; background: #f3f8fe; }
+    .pv-contact i { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; display: grid !important; place-items: center; background: #fff; border: 1px solid #e8edf3; color: #0A6AC9; font-size: 14px; }
+    .pv-contact small { display: block; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #94a3b8; }
+</style>
+@endpush
 @endsection

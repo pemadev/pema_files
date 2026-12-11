@@ -231,6 +231,7 @@
             </div>
             @endif
 
+
             <!-- Foto Stakeholder (khusus Stakeholder) -->
 @if($type === 'stakeholder')
 <div class="pt-5 border-t border-gray-100">
