@@ -55,8 +55,9 @@
     .ax-date strong { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 800; }
     .ax-date span { margin-top: .25rem; font-size: .62rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: rgba(255,255,255,.8); }
     .ax-row.is-today .ax-date { background: linear-gradient(160deg, #b7862a, #e8bf4a); border-bottom-color: #042c57; }
-    .ax-row.is-past .ax-date { background: #eef2f7; color: #475569; border-bottom-color: #cbd5e1; }
-    .ax-row.is-past .ax-date span { color: #94a3b8; }
+    .ax-row.is-past .ax-date { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #1e5a96 0%, #2f7fc4 60%, #5aa3dd 100%); color: #fff; border-bottom-color: #d4a73a; box-shadow: 0 10px 22px -14px rgba(30,90,150,.75); }
+    .ax-row.is-past .ax-date::before { content: ''; position: absolute; z-index: -1; right: -14px; top: -14px; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.14); }
+    .ax-row.is-past .ax-date span { color: rgba(255,255,255,.85); }
     .ax-main { flex: 1; min-width: 0; }
     .ax-title { font-size: .92rem; font-weight: 600; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ax-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .9rem; margin-top: .3rem; font-size: .76rem; color: #64748b; }

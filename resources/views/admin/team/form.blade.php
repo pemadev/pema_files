@@ -18,6 +18,10 @@
     .tf-drop__empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; color: #94a3b8; text-align: center; padding: .5rem; }
     .tf-drop__overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .4rem; background: rgba(15,23,42,.45); color: #fff; font-size: .78rem; font-weight: 600; opacity: 0; transition: opacity .15s; }
     .tf-drop:hover .tf-drop__overlay { opacity: 1; }
+    /* Tombol kembali */
+    .tf-back { display: inline-flex; align-items: center; gap: .4rem; height: 40px; padding: 0 1rem 0 .8rem; border-radius: 10px; background: #fff; border: 1px solid #e2e8f0; color: #475569; font-size: .84rem; font-weight: 600; transition: background-color .15s, color .15s, border-color .15s; }
+    .tf-back i { display: flex; font-size: 16px; }
+    .tf-back:hover { background: #f8fafc; border-color: #cbd5e1; color: #0A6AC9; }
     .tf-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border-radius: 8px; font-size: .75rem; font-weight: 600; transition: background-color .12s; }
 
     .tf-textarea { width: 100%; padding: .8rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; font-size: .9rem; line-height: 1.65; color: #0f172a; resize: vertical; outline: none; transition: border-color .15s, box-shadow .15s, background-color .15s; }
@@ -38,8 +42,15 @@
 @endpush
 
 @section('content')
+@include('partials.word-content-style')
 @php
     $photoUrl = $team->photo ? asset('storage/' . $team->photo) : null;
+    // Biografi lama berupa teks biasa -> ubah ke paragraf HTML agar baris barunya tetap terjaga di editor
+    $bioAwal = (string) old('biography', $team->biography);
+    if ($bioAwal !== '' && $bioAwal === strip_tags($bioAwal)) {
+        $bioAwal = collect(preg_split("/\R{2,}/", trim($bioAwal)))
+            ->map(fn ($p) => '<p>' . nl2br(e(trim($p)), false) . '</p>')->implode('');
+    }
     // Anggota lain per kategori (untuk petunjuk posisi urutan)
     $anggota = collect($members ?? [])->sortBy('sort_order')->values()
         ->map(fn ($m) => ['name' => $m->name, 'position' => $m->position, 'category' => $m->category]);
@@ -54,9 +65,10 @@
           urutan: @js((int) old('sort_order', $team->sort_order ?: 1)),
           foto: @js($photoUrl),
           nama: @js(old('name', $team->name) ?? ''),
-          bio: @js(old('biography', $team->biography) ?? ''),
+          bio: @js($bioAwal),
           anggota: @js($anggota),
       })"
+      @word-editor-change="bio = $event.detail.html"
       @submit="kirim($event)">
     @csrf
     @if($team->exists)
@@ -69,10 +81,8 @@
             <h2 class="font-heading font-bold text-gray-900 text-lg">{{ $team->exists ? 'Edit Anggota Tim' : 'Tambah Anggota Tim' }}</h2>
             <p class="text-sm text-gray-500">Anggota Direksi & Komisaris tampil di halaman Profil website.</p>
         </div>
-        <a href="{{ route('admin.team.index') }}"
-           class="inline-flex items-center gap-2 px-4 py-2.5 border border-gray-200 bg-white text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-50 transition-colors">
-            <i class="fi fi-rs-arrow-left text-sm"></i>
-            Kembali
+        <a href="{{ route('admin.team.index') }}" class="tf-back">
+            <i class="fi fi-rs-arrow-small-left"></i> Kembali
         </a>
     </div>
 
@@ -186,12 +196,26 @@
                 </div>
             </div>
             <div class="mf-card__body">
-                <textarea id="biography" name="biography" rows="8" x-model="bio"
-                          class="tf-textarea @error('biography') is-invalid @enderror"
-                          placeholder="Tuliskan riwayat pendidikan, pengalaman kerja, dan profil singkat...">{{ old('biography', $team->biography) }}</textarea>
+                <div class="flex justify-end mb-2">
+                    <div class="mf-tabs">
+                        <button type="button" class="mf-tab" :class="!preview && 'is-active'" @click="preview = false"><i class="fi fi-rs-edit"></i> Tulis</button>
+                        <button type="button" class="mf-tab" :class="preview && 'is-active'" @click="preview = true"><i class="fi fi-rs-eye"></i> Pratinjau</button>
+                    </div>
+                </div>
+                <div x-show="!preview">
+                    @include('admin.partials.word-editor', [
+                        'name'        => 'biography',
+                        'value'       => $bioAwal,
+                        'height'      => 420,
+                        'placeholder' => 'Tuliskan riwayat pendidikan, pengalaman kerja, dan profil singkat...',
+                    ])
+                </div>
+                <div x-show="preview" x-cloak class="mf-preview word-content">
+                    <div x-html="bio.trim() ? bio : '<p style=&quot;color:#94a3b8&quot;>Biografi belum diisi.</p>'"></div>
+                </div>
                 <div class="flex justify-between gap-3 mt-1">
-                    @error('biography') <p class="mf-error">{{ $message }}</p> @else <p class="mf-hint">Tekan Enter untuk membuat paragraf / baris baru.</p> @enderror
-                    <p class="mf-hint" style="white-space:nowrap"><span x-text="bio.trim() ? bio.trim().split(/\s+/).length : 0"></span> kata</p>
+                    @error('biography') <p class="mf-error">{{ $message }}</p> @else <p class="mf-hint">Bisa tebal, miring, daftar berpoin, judul, tabel, dan tempel langsung dari Word.</p> @enderror
+                    <p class="mf-hint" style="white-space:nowrap"><span x-text="jumlahKata"></span> kata</p>
                 </div>
             </div>
         </div>
@@ -260,7 +284,13 @@
             nama: awal.nama,
             bio: awal.bio,
             anggota: awal.anggota,
-            drag: false, fotoHapus: false, fotoError: '', sending: false, error: '',
+            drag: false, fotoHapus: false, fotoError: '', sending: false, error: '', preview: false,
+
+            get jumlahKata() {
+                const d = document.createElement('div'); d.innerHTML = this.bio || '';
+                const t = (d.textContent || '').trim();
+                return t ? t.split(/\s+/).length : 0;
+            },
 
             get lain() { return this.anggota.filter(a => a.category === this.kategori); },
             get slot() { return this.lain.length + 1; },

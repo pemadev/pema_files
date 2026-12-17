@@ -19,6 +19,17 @@
         in_array($ext, ['doc', 'docx', 'ppt', 'pptx']) => 'office',
         default => null,
     };
+    // Office Online harus bisa mengunduh file dari internet; di localhost / jaringan lokal pasti gagal,
+    // jadi tombol "Lihat" disembunyikan (tinggal tombol Unduh).
+    if ($modePreview === 'office' && $docUrl) {
+        $hostDoc = parse_url($docUrl, PHP_URL_HOST) ?: '';
+        $hostLokal = in_array($hostDoc, ['localhost', '127.0.0.1', '::1'])
+            || str_ends_with($hostDoc, '.test') || str_ends_with($hostDoc, '.local')
+            || (filter_var($hostDoc, FILTER_VALIDATE_IP) && ! filter_var($hostDoc, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE));
+        if ($hostLokal) {
+            $modePreview = null;
+        }
+    }
 @endphp
 
 @section('content')

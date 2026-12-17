@@ -61,11 +61,12 @@
     .lx-row { display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem; border-radius: 1rem; transition: background-color .2s; }
     .lx-row + .lx-row { border-top: 1px dashed #eef0f3; }
     .lx-row:hover { background: #f8fafc; }
-    .lx-doc { position: relative; width: 50px; height: 58px; flex-shrink: 0; border-radius: 10px 14px 10px 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: linear-gradient(160deg, #042c57, #0A6AC9); color: #fff; box-shadow: 0 10px 20px -14px rgba(4,44,87,.8); }
+    .lx-doc { position: relative; width: 50px; height: 58px; flex-shrink: 0; border-radius: 10px 14px 10px 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: linear-gradient(160deg, #042c57, #0A6AC9); color: #fff; border-bottom: 3px solid #d4a73a; box-shadow: 0 10px 20px -14px rgba(4,44,87,.8); }
     .lx-doc::after { content: ''; position: absolute; top: 0; right: 0; width: 14px; height: 14px; border-radius: 0 14px 0 6px; background: rgba(255,255,255,.25); }
     .lx-doc em { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); padding: .05rem .4rem; border-radius: 5px; background: #d4a73a; color: #fff; font-size: .55rem; font-style: normal; font-weight: 700; letter-spacing: .04em; }
-    .lx-doc.is-none { background: #eef2f7; color: #94a3b8; box-shadow: none; }
-    .lx-doc.is-none::after { background: #dbe3ee; }
+    .lx-doc.is-none { isolation: isolate; overflow: hidden; background: linear-gradient(160deg, #1e5a96 0%, #2f7fc4 60%, #5aa3dd 100%); color: #fff; box-shadow: 0 10px 22px -14px rgba(30,90,150,.75); border-bottom: 3px solid #d4a73a; }
+    .lx-doc.is-none::before { content: ''; position: absolute; z-index: -1; left: -14px; bottom: -14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.14); }
+    .lx-doc.is-none::after { background: rgba(255,255,255,.3); }
     .lx-main { flex: 1; min-width: 0; }
     .lx-title { font-size: .92rem; font-weight: 600; color: #0f172a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .lx-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: .3rem; font-size: .76rem; color: #64748b; }

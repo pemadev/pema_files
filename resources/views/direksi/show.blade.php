@@ -35,8 +35,14 @@
                 <div class="w-16 h-0.5 bg-gold-500 mb-6"></div>
 
                 @if($team->biography)
-                    <div class="prose max-w-none text-gray-600 leading-relaxed">
-                        {!! nl2br(e($team->biography)) !!}
+                    @include('partials.word-content-style')
+                    <div class="word-content max-w-none text-gray-600 leading-relaxed">
+                        {{-- Biografi dari editor Word berupa HTML; data lama (teks biasa) tetap ditampilkan per baris --}}
+                        @if($team->biography !== strip_tags($team->biography))
+                            {!! $team->biography !!}
+                        @else
+                            {!! nl2br(e($team->biography)) !!}
+                        @endif
                     </div>
                 @else
                     <p class="text-gray-400 italic">Biografi belum tersedia.</p>

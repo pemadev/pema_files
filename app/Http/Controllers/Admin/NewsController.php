@@ -263,6 +263,10 @@ class NewsController extends Controller
             }
             $validated['document_name'] = $request->file('document')->getClientOriginalName();
             $validated['document_path'] = $request->file('document')->store('documents', 'public');
+        } elseif ($request->boolean('remove_document') && $news->document_path) {
+            Storage::disk('public')->delete($news->document_path);
+            $validated['document_path'] = null;
+            $validated['document_name'] = null;
         }
 
         $news->update($validated);

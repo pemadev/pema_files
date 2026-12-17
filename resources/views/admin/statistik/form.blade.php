@@ -25,7 +25,7 @@
 
     /* Tata letak */
     .sf-layout { display: grid; gap: 1.25rem; align-items: start; }
-    @media (min-width: 1024px) { .sf-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 1.5rem; } }
+    @media (min-width: 1024px) { .sf-layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5rem; } }
     .sf-form { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
 
     .sf-card { background: #fff; border: 1px solid #eef0f3; border-radius: 1.3rem; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
@@ -118,19 +118,19 @@
     .sf-preview__lbl { display: flex; align-items: center; gap: .45rem; margin-bottom: .7rem; padding: 0 .25rem; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #94a3b8; }
     .sf-preview__lbl span { width: 7px; height: 7px; border-radius: 9999px; background: #22c55e; animation: sfPulse 1.6s ease-out infinite; }
     @keyframes sfPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); } 100% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } }
-    .sf-stage { position: relative; overflow: hidden; isolation: isolate; padding: 1.5rem; border-radius: 1.4rem; background: #042c57; box-shadow: 0 24px 48px -28px rgba(4,44,87,.8); }
+    .sf-stage { position: relative; overflow: hidden; isolation: isolate; padding: 1rem; border-radius: 1.2rem; background: #042c57; box-shadow: 0 24px 48px -28px rgba(4,44,87,.8); }
     .sf-stage::before { content: ''; position: absolute; z-index: -1; right: -70px; bottom: -70px; width: 220px; aspect-ratio: 1; background: url('{{ asset('img/pattern/motif-pema.png') }}') center / contain no-repeat; opacity: .08; }
-    .sf-stat { padding: 1.5rem 1.4rem; border-radius: 1.2rem; background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.16); color: #fff; transition: opacity .3s, filter .3s; }
+    .sf-stat { padding: 1.1rem 1.1rem; border-radius: 1rem; background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05)); border: 1px solid rgba(255,255,255,.16); color: #fff; transition: opacity .3s, filter .3s; }
     .sf-stat.is-off { opacity: .45; filter: grayscale(1); }
-    .sf-stat__value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2.6rem; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; word-break: break-word; }
+    .sf-stat__value { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.05; letter-spacing: -.01em; word-break: break-word; }
     .sf-stat__value .sx-suf { color: #e8bf4a; }
-    .sf-stat__bar { width: 36px; height: 3px; margin: .9rem 0 .75rem; border-radius: 9999px; background: #e8bf4a; }
-    .sf-stat__label { font-size: .95rem; font-weight: 600; }
-    .sf-stat__desc { margin-top: .35rem; font-size: .8rem; line-height: 1.6; color: rgba(255,255,255,.65); }
-    .sf-stage__status { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: 1rem; font-size: .75rem; font-weight: 600; }
+    .sf-stat__bar { width: 30px; height: 3px; margin: .65rem 0 .55rem; border-radius: 9999px; background: #e8bf4a; }
+    .sf-stat__label { font-size: .86rem; font-weight: 600; }
+    .sf-stat__desc { margin-top: .25rem; font-size: .74rem; line-height: 1.6; color: rgba(255,255,255,.65); }
+    .sf-stage__status { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .7rem; font-size: .7rem; font-weight: 600; }
     .sf-stage__status.is-on { color: #4ade80; }
     .sf-stage__status.is-off { color: rgba(255,255,255,.55); }
-    .sf-tips { margin-top: 1rem; padding: .9rem 1rem; border-radius: 1rem; background: #fdf6e7; border: 1px solid #f5e6c4; font-size: .76rem; line-height: 1.6; color: #92400e; }
+    .sf-tips { margin-top: .8rem; padding: .75rem .9rem; border-radius: .9rem; background: #fdf6e7; border: 1px solid #f5e6c4; font-size: .72rem; line-height: 1.6; color: #92400e; }
     .sf-tips strong { display: block; margin-bottom: .2rem; }
     @media (max-width: 1023px) { .sf-preview { position: static; order: -1; } }
 </style>

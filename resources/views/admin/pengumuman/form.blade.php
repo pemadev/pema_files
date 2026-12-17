@@ -29,12 +29,7 @@
     .af-field__input::placeholder { color: #94a3b8; }
     .af-title { height: 50px; font-size: .95rem; font-weight: 400; }
 
-    /* Editor Trix */
-    .af-editor trix-toolbar { background: #f8fafc; border: 1px solid #e2e8f0; border-bottom: 0; border-radius: 12px 12px 0 0; padding: 6px 8px; }
-    .af-editor trix-toolbar .trix-button-group { border-color: #e2e8f0 !important; border-radius: 8px; background: #fff; margin-bottom: 0; }
-    .af-editor trix-editor.trix-content { min-height: 150px; max-height: 360px; border: 1px solid #e2e8f0; border-radius: 0 0 12px 12px; padding: 1rem 1.1rem; font-size: .925rem; line-height: 1.7; background: #fff; }
-    .af-editor trix-editor.trix-content:focus { border-color: #0A6AC9; box-shadow: 0 0 0 4px rgba(10,106,201,.12); outline: none; }
-    .af-preview { min-height: 150px; padding: 1rem 1.1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; font-size: .925rem; line-height: 1.7; color: #374151; }
+    .af-preview { min-height: 420px; padding: 1rem 1.1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; font-size: .925rem; line-height: 1.7; color: #374151; }
 
     /* Tombol tab Tulis / Pratinjau */
     .af-tabs { display: inline-flex; padding: 3px; background: #f1f5f9; border-radius: 10px; gap: 2px; }
@@ -60,6 +55,19 @@
     .af-drop:hover .af-drop__overlay { opacity: 1; }
     .af-file { display: flex; align-items: center; gap: .75rem; padding: .7rem .85rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
     .af-file__icon { width: 36px; height: 36px; border-radius: 10px; background: #fff; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: center; color: #0A6AC9; flex-shrink: 0; }
+    /* Dokumen lampiran (ukuran kotak sama dengan upload gambar) */
+    .af-dtile { position: relative; width: 176px; flex-shrink: 0; aspect-ratio: 4 / 3; border: 2px dashed #ddd6fe; border-radius: 14px; background: #faf8ff; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; padding: .75rem; text-align: center; transition: border-color .15s, background-color .15s; }
+    .af-dtile:hover { border-color: #8b5cf6; background: #f5f3ff; }
+    .af-dtile.has-file { border-style: solid; border-color: #ddd6fe; background: linear-gradient(160deg, #faf8ff, #ede9fe); }
+    .af-dtile.is-new { border-style: solid; border-color: #bbf7d0; background: linear-gradient(160deg, #f7fef9, #dcfce7); }
+    .af-dtile.is-remove { border-style: solid; border-color: #fecaca; background: linear-gradient(160deg, #fffafa, #fee2e2); }
+    .af-dtile__icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; background: linear-gradient(135deg, #7c3aed, #a78bfa); box-shadow: 0 4px 10px -4px rgba(124,58,237,.5); flex-shrink: 0; }
+    .af-dtile.is-new .af-dtile__icon { background: linear-gradient(135deg, #16a34a, #4ade80); box-shadow: 0 4px 10px -4px rgba(22,163,74,.5); }
+    .af-dtile.is-remove .af-dtile__icon { background: linear-gradient(135deg, #dc2626, #f87171); box-shadow: 0 4px 10px -4px rgba(220,38,38,.5); }
+    .af-dtile__name { max-width: 100%; font-size: .72rem; font-weight: 600; color: #1e293b; line-height: 1.3; word-break: break-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .af-dtile.is-remove .af-dtile__name { text-decoration: line-through; color: #94a3b8; }
+    .af-dtile__overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: .5rem; background: rgba(15,23,42,.45); color: #fff; font-size: .8rem; font-weight: 600; opacity: 0; transition: opacity .15s; }
+    .af-dtile:hover .af-dtile__overlay { opacity: 1; }
     .af-btn-soft { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .8rem; border-radius: 8px; font-size: .75rem; font-weight: 600; transition: background-color .12s; }
 </style>
 @endpush
@@ -81,7 +89,7 @@
           publish: @js((bool) old('is_published', $news->is_published ?? false)),
           sending: false,
           img: @js($imageUrl), imgRemove: false, imgDrag: false, imgError: '',
-          docName: @js($docName), docNew: '', docError: '',
+          docName: @js($docName), docNew: '', docError: '', docRemove: false,
           pilihGambar(list) {
               const f = list && list[0]; this.imgError = '';
               if (!f) return;
@@ -95,10 +103,11 @@
               const f = e.target.files[0]; this.docError = '';
               if (!f) return;
               if (f.size > 10 * 1024 * 1024) { this.docError = 'Ukuran dokumen maksimal 10MB.'; e.target.value = ''; return; }
-              this.docNew = f.name;
+              this.docNew = f.name; this.docRemove = false;
           },
           batalDokumen() { this.docNew = ''; document.getElementById('document').value = ''; },
       }"
+      @word-editor-change="contentHtml = $event.detail.html"
       @submit="sending = true">
     @csrf
     @if(isset($news))
@@ -154,16 +163,20 @@
 
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <label for="content" class="af-label" style="margin-bottom:0">Konten <span style="color:#ef4444">*</span></label>
+                        <label for="word-editor-content" class="af-label" style="margin-bottom:0">Konten <span style="color:#ef4444">*</span></label>
                         <div class="af-tabs">
                             <button type="button" class="af-tab" :class="!preview && 'is-active'" @click="preview = false"><i class="fi fi-rs-edit"></i> Tulis</button>
                             <button type="button" class="af-tab" :class="preview && 'is-active'" @click="preview = true"><i class="fi fi-rs-eye"></i> Pratinjau</button>
                         </div>
                     </div>
-                    <input type="hidden" id="content" name="content" value="{{ old('content', $news->content ?? '') }}">
-                    <div class="af-editor" x-show="!preview">
-                        <trix-editor input="content" class="trix-content" placeholder="Tulis isi pengumuman di sini..."
-                                     @trix-change="contentHtml = $event.target.value"></trix-editor>
+                    <div x-show="!preview">
+                        @include('admin.partials.word-editor', [
+                            'name'        => 'content',
+                            'value'       => old('content', $news->content ?? ''),
+                            'height'      => 420,
+                            'uploadUrl'   => route('admin.berita.upload-image'),
+                            'placeholder' => 'Tulis isi pengumuman di sini...',
+                        ])
                     </div>
                     <div x-show="preview" x-cloak class="af-preview word-content">
                         <div x-html="contentHtml || '<p style=&quot;color:#94a3b8&quot;>Belum ada konten.</p>'"></div>
@@ -257,32 +270,61 @@
                         <p class="text-xs text-gray-400">PDF, Word, Excel, PowerPoint. Maks. 10MB</p>
                     </div>
                 </div>
-                <div class="af-card__body space-y-3">
-                    @if($docUrl)
-                        <div class="af-file" x-show="!docNew">
-                            <div class="af-file__icon"><i class="fi fi-rs-file"></i></div>
-                            <div class="min-w-0 flex-1">
-                                <a href="{{ $docUrl }}" target="_blank" class="block text-sm font-medium text-pema-600 hover:underline truncate" title="{{ $docName }}">{{ $docName }}</a>
-                                <p class="text-xs text-gray-400">Dokumen saat ini</p>
-                            </div>
+                <div class="af-card__body">
+                    <div class="af-img">
+                        {{-- Kotak dokumen (seukuran kotak gambar) --}}
+                        <div class="af-dtile" title="Klik untuk pilih dokumen"
+                             :class="docNew ? 'is-new' : (docRemove ? 'is-remove' : (docName ? 'has-file' : ''))"
+                             @click="document.getElementById('document').click()">
+                            <template x-if="docNew || docName">
+                                <div class="af-dtile__icon"><i class="fi" :class="docNew ? 'fi-rs-file-upload' : (docRemove ? 'fi-rs-trash' : 'fi-rs-file')"></i></div>
+                            </template>
+                            <template x-if="docNew || docName">
+                                <p class="af-dtile__name" x-text="docNew || docName" :title="docNew || docName"></p>
+                            </template>
+                            <template x-if="docNew || docName">
+                                <div class="af-dtile__overlay"><i class="fi fi-rs-refresh"></i> Ganti</div>
+                            </template>
+                            <template x-if="!docNew && !docName">
+                                <div class="flex flex-col items-center gap-1">
+                                    <i class="fi fi-rs-cloud-upload" style="font-size:22px;color:#a78bfa"></i>
+                                    <p class="text-xs font-medium text-gray-500">Klik / pilih dokumen</p>
+                                </div>
+                            </template>
                         </div>
-                    @endif
 
-                    <div class="af-file" x-show="docNew" x-cloak style="border-color:#c7d2fe;background:#eef2ff">
-                        <div class="af-file__icon" style="color:#4f46e5"><i class="fi fi-rs-file-upload"></i></div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-gray-800 truncate" x-text="docNew"></p>
-                            <p class="text-xs text-gray-500">{{ $docUrl ? 'Akan menggantikan dokumen saat ini' : 'Akan diunggah saat disimpan' }}</p>
+                        <div class="af-img__info">
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="af-btn-soft" style="background:#f5f3ff;color:#7c3aed" @click="document.getElementById('document').click()">
+                                    <i class="fi fi-rs-upload"></i> <span x-text="(docNew || docName) ? 'Ganti Dokumen' : 'Pilih Dokumen'"></span>
+                                </button>
+                                @if($docUrl)
+                                    <a href="{{ $docUrl }}" target="_blank" class="af-btn-soft bg-gray-100 text-gray-600 hover:bg-gray-200" x-show="!docNew && !docRemove">
+                                        <i class="fi fi-rs-eye"></i> Lihat
+                                    </a>
+                                    <button type="button" class="af-btn-soft text-red-600 bg-red-50 hover:bg-red-100" x-show="!docNew && !docRemove" @click="docRemove = true">
+                                        <i class="fi fi-rs-trash"></i> Hapus
+                                    </button>
+                                    <button type="button" class="af-btn-soft bg-gray-100 text-gray-600 hover:bg-gray-200" x-show="docRemove && !docNew" x-cloak @click="docRemove = false">
+                                        <i class="fi fi-rs-undo"></i> Batalkan Hapus
+                                    </button>
+                                @endif
+                                <button type="button" class="af-btn-soft text-red-600 bg-red-50 hover:bg-red-100" x-show="docNew" x-cloak @click="batalDokumen()">
+                                    <i class="fi fi-rs-cross-small"></i> Batal
+                                </button>
+                            </div>
+                            <p class="af-hint">PDF, Word, Excel, atau PowerPoint. Maks. 10MB.</p>
+                            <p class="text-xs mt-1" style="color:#16a34a" x-show="docNew" x-cloak>{{ $docUrl ? 'Dokumen baru akan menggantikan dokumen saat ini.' : 'Dokumen akan diunggah saat disimpan.' }}</p>
+                            <p class="text-xs mt-1" style="color:#d97706" x-show="docRemove && !docNew" x-cloak>Dokumen akan dihapus setelah disimpan.</p>
+                            <p class="af-error" x-show="docError" x-text="docError" x-cloak></p>
+                            @error('document') <p class="af-error">{{ $message }}</p> @enderror
                         </div>
-                        <button type="button" class="text-gray-400 hover:text-red-500" title="Batal" @click="batalDokumen()"><i class="fi fi-rs-cross-small" style="font-size:18px"></i></button>
                     </div>
 
                     <input type="file" id="document" name="document" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" class="hidden" @change="pilihDokumen($event)">
-                    <button type="button" class="af-btn-soft" style="background:#f5f3ff;color:#7c3aed" @click="document.getElementById('document').click()">
-                        <i class="fi fi-rs-upload"></i> {{ $docUrl ? 'Ganti Dokumen' : 'Pilih Dokumen' }}
-                    </button>
-                    <p class="af-error" x-show="docError" x-text="docError" x-cloak></p>
-                    @error('document') <p class="af-error">{{ $message }}</p> @enderror
+                    @if($docUrl)
+                        <input type="hidden" name="remove_document" :value="docRemove ? 1 : 0">
+                    @endif
                 </div>
             </div>
 

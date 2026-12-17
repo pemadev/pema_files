@@ -135,7 +135,6 @@
                             <div class="pg-cover__icon"><i class="fi fi-rs-megaphone"></i></div>
                             <p class="pg-cover__label">Pengumuman {{ $tgl?->format('Y') }}</p>
                             <p class="pg-cover__brand">PT Pembangunan Aceh (Perseroda)</p>
-                            @if($tgl)<span class="pg-cover__day">{{ $tgl->format('d') }}</span>@endif
                         </a>
 
                         {{-- Isi --}}

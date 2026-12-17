@@ -47,29 +47,21 @@
 
     /* ===== Tata letak ===== */
     .st-layout { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
-    @media (min-width: 1024px) { .st-layout { grid-template-columns: 250px minmax(0, 1fr); gap: 1.5rem; align-items: start; } }
+    @media (min-width: 1024px) { .st-layout { grid-template-columns: minmax(0, 1fr) 240px; gap: 1.5rem; align-items: start; } }
+    /* Pratinjau di sebelah kanan */
     .st-side { display: none; }
-    @media (min-width: 1024px) { .st-side { display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 5.5rem; } }
-
-    .st-nav { background: #fff; border: 1px solid #eef0f3; border-radius: 1.2rem; padding: .5rem; box-shadow: 0 1px 2px rgba(16,24,40,.04); }
-    .st-nav a { display: flex; align-items: center; gap: .7rem; padding: .6rem .65rem; border-radius: 12px; font-size: .84rem; font-weight: 500; color: #475569; transition: background-color .2s, color .2s; }
-    .st-nav a > span:first-child { width: 32px; height: 32px; border-radius: 10px; background: #f1f5f9; color: #64748b; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; transition: background-color .2s, color .2s; }
-    .st-nav a:hover { background: #f8fafc; color: #0f172a; }
-    .st-nav a.is-active { background: #eef4fc; color: #0A6AC9; font-weight: 600; }
-    .st-nav a.is-active > span:first-child { background: #0A6AC9; color: #fff; }
-    .st-nav__count { margin-left: auto; font-size: .7rem; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; background: #f1f5f9; color: #94a3b8; }
-    .st-nav__count.is-full { background: #ecfdf5; color: #16a34a; }
+    @media (min-width: 1024px) { .st-side { order: 2; display: flex; flex-direction: column; gap: 1rem; position: sticky; top: 5.5rem; } }
 
     /* Pratinjau footer */
-    .st-prev { position: relative; overflow: hidden; isolation: isolate; border-radius: 1.2rem; padding: 1.1rem; background: linear-gradient(160deg, #053468, #031f40); color: #fff; }
+    .st-prev { position: relative; overflow: hidden; isolation: isolate; border-radius: 1rem; padding: .85rem .9rem; background: linear-gradient(160deg, #053468, #031f40); color: #fff; }
     .st-prev::before { content: ''; position: absolute; z-index: -1; right: -40px; bottom: -40px; width: 150px; aspect-ratio: 1; background: url('{{ asset('img/pattern/motif-pema.png') }}') center / contain no-repeat; opacity: .08; }
-    .st-prev__tag { display: inline-flex; align-items: center; gap: .35rem; font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e8bf4a; }
-    .st-prev ul { margin-top: .8rem; display: grid; gap: .6rem; }
-    .st-prev li { display: flex; gap: .55rem; font-size: .74rem; line-height: 1.5; color: rgba(255,255,255,.85); word-break: break-word; }
-    .st-prev li i { color: #e8bf4a; margin-top: .2rem; font-size: 11px; flex-shrink: 0; }
+    .st-prev__tag { display: inline-flex; align-items: center; gap: .3rem; font-size: .6rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e8bf4a; }
+    .st-prev ul { margin-top: .6rem; display: grid; gap: .45rem; }
+    .st-prev li { display: flex; gap: .45rem; font-size: .68rem; line-height: 1.5; color: rgba(255,255,255,.85); word-break: break-word; }
+    .st-prev li i { color: #e8bf4a; margin-top: .2rem; font-size: 10px; flex-shrink: 0; }
     .st-prev li.is-empty { color: rgba(255,255,255,.35); font-style: italic; }
-    .st-prev__soc { display: flex; gap: .4rem; margin-top: .9rem; padding-top: .85rem; border-top: 1px solid rgba(255,255,255,.1); }
-    .st-prev__soc span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 12px; background: rgba(255,255,255,.1); transition: opacity .25s, background-color .25s; }
+    .st-prev__soc { display: flex; gap: .35rem; margin-top: .7rem; padding-top: .65rem; border-top: 1px solid rgba(255,255,255,.1); }
+    .st-prev__soc span { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; background: rgba(255,255,255,.1); transition: opacity .25s, background-color .25s; }
     .st-prev__soc span.is-off { opacity: .3; }
 
     /* ===== Kartu ===== */
@@ -122,7 +114,7 @@
     .st-soc .st-input { padding-left: 1rem; }
 
     /* ===== Bilah simpan ===== */
-    .st-save { position: sticky; bottom: 1rem; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem .8rem .75rem 1.2rem; border-radius: 1.1rem; background: rgba(255,255,255,.94); border: 1px solid #e8edf3; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 20px 40px -24px rgba(15,23,42,.35); transition: border-color .3s, background-color .3s; }
+    .st-save { position: static; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem .8rem .75rem 1.2rem; border-radius: 1.1rem; background: #fff; border: 1px solid #e8edf3; box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: border-color .3s, background-color .3s; }
     .st-save.is-dirty { border-color: #f5d79a; background: rgba(255,251,240,.96); }
     .st-save__msg { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: #64748b; }
     .st-save__dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22,163,74,.15); }
@@ -144,15 +136,10 @@
 <div class="st" x-data="{
     f: @js($nilaiAwal),
     awal: '',
-    section: 'kontak',
     saving: false,
     groups: @js(collect($bagian)->mapWithKeys(fn ($b) => [$b[0] => $b[3]])),
     init() {
         this.awal = JSON.stringify(this.f);
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(en => { if (en.isIntersecting) this.section = en.target.id; });
-        }, { rootMargin: '-30% 0px -60% 0px' });
-        document.querySelectorAll('.st-card[id]').forEach(el => io.observe(el));
         window.addEventListener('beforeunload', (e) => { if (this.dirty && !this.saving) { e.preventDefault(); e.returnValue = ''; } });
     },
     get dirty() { return JSON.stringify(this.f) !== this.awal; },
@@ -185,16 +172,6 @@
     <div class="st-layout">
         {{-- Samping --}}
         <aside class="st-side">
-            <nav class="st-nav">
-                @foreach($bagian as [$id, $judul, $ikon, $isian])
-                    <a href="#{{ $id }}" :class="section === '{{ $id }}' && 'is-active'">
-                        <span><i class="fi {{ $ikon }}"></i></span>
-                        {{ $judul }}
-                        <span class="st-nav__count" :class="hitung('{{ $id }}') === {{ count($isian) }} && 'is-full'" x-text="hitung('{{ $id }}') + '/{{ count($isian) }}'"></span>
-                    </a>
-                @endforeach
-            </nav>
-
             <div class="st-prev">
                 <span class="st-prev__tag"><i class="fi fi-rs-eye"></i> Pratinjau footer</span>
                 <ul>
